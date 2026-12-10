@@ -24,6 +24,30 @@
           "value": "该公式将调和三角阵每一行的交错和表示为两个斐波那契数之比。"
         }
       },
+      "review": {
+        "boundary_cases": "Row one has a single diagonal entry and uses the stated value F at index minus one on the right. Row two is the first general case and uses F at index zero. The column interval includes the diagonal at its upper endpoint.",
+        "correspondence": {
+          "conclusion": "The sum equals the Fibonacci quotient with numerator index n minus two and denominator index n plus one. The goal fixes this positive equality, with its row-one value represented directly as one.",
+          "correspondence": "The source’s positive rows partition into row one and the natural numbers at least two. Lean uses the same interval, products, rational division and alternating powers, and the partition preserves the negative-index convention.",
+          "definitions": "Nat.fib supplies the standard Fibonacci initial values and recurrence. a378277Denominator uses the diagonal product and the off-diagonal product. a378277AlternatingRowSum takes signed reciprocals over the inclusive column range in the rationals.",
+          "hypotheses": "The row index is an arbitrary positive integer, with integer columns from one to that row index. The first summand has positive sign. Schulte’s negative-index convention supplies the single first-row value.",
+          "reviewer": "site-review-TBwaPEmKAZiQex3ua6plD0c67Ig0vbSVcxIaOTwfpvw",
+          "scope": "The frozen target covers the single conjecture in COMMENTS paragraph 4. The inverse entries, ordinary row sums and generating function in the same entry are stated results. Trureturing’s two fixed declarations cover the entire positive-row conjecture.",
+          "source_statement": "OEIS A378277 COMMENTS paragraph 4 asks for the Fibonacci quotient of alternating row sums. Paragraph 1 defines reciprocal entries, and FORMULA paragraph 1 gives both denominator cases. EXAMPLE starts at row and column one."
+        },
+        "dependencies": "The target imports Mathlib for Nat.fib, the inclusive Finset interval, finite sums, and rational arithmetic. The reference proof imports the pinned Trureturing module for the two corresponding equalities.",
+        "domains": "The indices lie in the natural numbers, the denominators and nonnegative Fibonacci numbers are natural numbers, and the reciprocals, signed sum and final equality lie in the rational numbers.",
+        "evidence": {
+          "audit_sha256": "16479c929d457b13d65dd81262c092f7c4c32686571508f3f9a6bee1078c131d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e5cdf58fc658384f43ed75ffc403ab3094485054e94d07cbe755a8c1c3383d6b"
+        },
+        "nonvacuity": "The row range contains one and two and is unbounded. Every row has positive Fibonacci factors in the relevant denominator products, and the quotient denominator is positive for every row in scope.",
+        "preparer": "site-publication-d2a4ff82d9dfc2db2cea3ebe06626b6ce3fb1981",
+        "reviewer": "site-review-TBwaPEmKAZiQex3ua6plD0c67Ig0vbSVcxIaOTwfpvw",
+        "source_sha256": "e54a75ba81684668370d33453fa4a73d998b1ec044536692f59b406271f6826c",
+        "target_digest": "10b60319050dab59261420580c3eb4c1d7d8af292b55b3c0e06e686a66dc4187"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "d2a4ff82d9dfc2db2cea3ebe06626b6ce3fb1981",
         "sha256": "e54a75ba81684668370d33453fa4a73d998b1ec044536692f59b406271f6826c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "10b60319050dab59261420580c3eb4c1d7d8af292b55b3c0e06e686a66dc4187"
     }
   }
