@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k equal to n the if selects the diagonal. At k strictly below n it selects the second product. In row one there is only the diagonal.",
+      "clause": "fibonacci-denominator",
+      "conclusion": "For every relevant position, the product chosen in Target.lean is exactly the product specified in FORMULA paragraph 1.",
+      "definitions": "Nat.fib supplies zero and one at indices zero and one, then the standard recurrence. The diagonal multiplies F at n and n plus one. The other entries multiply F at k and k plus two.",
+      "dependencies": "The definition uses Mathlib Nat.fib and multiplication on the natural numbers. The companion row sum casts the denominator for division in the rationals.",
+      "hypotheses": "The denominator function has natural arguments. The sum’s inclusive interval ensures only positions with one at most k at most n affect the target.",
+      "nonvacuity": "A first-column entry exists in every positive row. Both branches occur by row two, and all Fibonacci indices used in either branch are positive.",
+      "quantifiers": "The piecewise formula is used at integer positions with one through n as the column range. The recurrence applies to all nonnegative integer indices.",
+      "scope_and_credit": "Schulte gives both Fibonacci products in OEIS A378277 FORMULA paragraph 1 and describes reciprocal entries in COMMENTS paragraph 1. The fixed Lean module repeats the same definition at lines 14–15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent at column one is zero. Column n is included and its denominator comes from the diagonal branch.",
+      "clause": "alternating-reciprocals",
+      "conclusion": "The term at k equal to one is positive and signs alternate with increasing k. The expression sums the signed reciprocal triangle entries in the rationals.",
+      "definitions": "Finset.Icc gives the inclusive range. The rational numerator is the power of minus one with exponent k minus one, divided by the Fibonacci product denominator.",
+      "dependencies": "The sum uses BigOperators, Finset.Icc, rational exponentiation and division, and the preceding denominator definition.",
+      "hypotheses": "The row index is positive and k is in the inclusive column interval. These indices keep the exponent within natural subtraction with its intended value.",
+      "nonvacuity": "Every positive row has at least one summand. Positive Fibonacci factors throughout the allowed columns give nonzero denominators for the rational terms.",
+      "quantifiers": "For an arbitrary positive row, the summation variable k ranges over every integer column from one through n, including the endpoints.",
+      "scope_and_credit": "Schulte specifies reciprocal entries and alternating row sums in OEIS A378277 COMMENTS paragraphs 1 and 4. The Trureturing archive lines 25–27 records the starting sign, and the corresponding Lean definition is at lines 18–19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row one the exponent k minus one is zero and the sole denominator is the diagonal product F at one times F at two. The explicit conjunct represents the source value without using truncated subtraction for the numerator index.",
+      "clause": "first-row",
+      "conclusion": "The source equation at row one has right-hand value one. The frozen target directly requires the corresponding rational equality of the row sum with one.",
+      "definitions": "Schulte’s convention assigns one to Fibonacci index minus one. With the standard Fibonacci sequence the denominator of the quotient is F at index two, also one.",
+      "dependencies": "The conjunct uses the same rational row-sum definition as all remaining rows. The pinned theorem schulte_conjecture_one has the corresponding standalone equality.",
+      "hypotheses": "At n equal to one the column interval contains just k equal to one. The source’s negative-index Fibonacci convention is needed exactly in this row.",
+      "nonvacuity": "The first conjunct is a concrete equality for a one-element row. Its only denominator is one and its first term has positive sign.",
+      "quantifiers": "The universal positive-index statement includes the fixed first row, which the proposition exposes as its first conjunct.",
+      "scope_and_credit": "Schulte writes the convention in OEIS A378277 COMMENTS paragraph 4. The separate first-row result is certified by the cited Trureturing declaration at lines 90–91, subject to topic CI for the submitted reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to two the numerator is Fibonacci at zero and both summands are defined. The earlier first-row conjunct handles the only negative numerator index.",
+      "clause": "fibonacci-quotient",
+      "conclusion": "Lean asserts the source equality in the positive proof direction for every row from row two onward, with the same numerator and denominator indices.",
+      "definitions": "The left side is the rational alternating row sum. The right side coerces the standard natural Fibonacci numbers to the rationals and divides the value at n minus two by the value at n plus one.",
+      "dependencies": "The clause uses the same rational sum and Mathlib Nat.fib. The pinned schulte_conjecture theorem has exactly the same hypothesis, expression and equality direction after expanding the definitions.",
+      "hypotheses": "The bound two at most n makes the numerator index a nonnegative integer. The row sum continues to use columns from one through n.",
+      "nonvacuity": "The quantified set starts at two and is infinite. Fibonacci at n plus one is positive throughout this set, so the quotient is defined in the usual mathematical sense.",
+      "quantifiers": "The second conjunct universally quantifies over natural row indices with two at most n. Together with the first conjunct this is every positive integer row index.",
+      "scope_and_credit": "Werner Schulte posed the quotient in OEIS A378277 COMMENTS paragraph 4. The Trureturing archive Route gives a written induction outline and its fixed theorem at lines 75–87 covers all rows in this clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e5cdf58fc658384f43ed75ffc403ab3094485054e94d07cbe755a8c1c3383d6b",
+  "repository": "lean4human/L4H-20261210-164218-C0F3-oeis-a378277-harmonic-triangle-alternating-row-sums",
+  "reviewer_operation": "site-review-TBwaPEmKAZiQex3ua6plD0c67Ig0vbSVcxIaOTwfpvw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS A378277 entry has one conjecture in COMMENTS paragraph 4. Its reciprocal-entry definition is in COMMENTS paragraph 1, its two denominator branches are in FORMULA paragraph 1, and the first example uses one-based rows and columns. The frozen statement and definitions preserve the starting sign, the closed column range, the Fibonacci recurrence and the negative-index convention. The explicit first-row equality plus the quantified equality for rows two and higher cover the source’s full positive-index range. The inverse entries, ordinary sums and generating function are stated formulas in their own paragraphs. The Trureturing archive Route records the written argument and the two fixed theorems give the full positive-direction formal result.",
+  "source_digest": "e54a75ba81684668370d33453fa4a73d998b1ec044536692f59b406271f6826c",
+  "target_id": "proposition"
+}
