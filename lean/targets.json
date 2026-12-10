@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164218-C0F3-oeis-a378277-harmonic-triangle-alternating-row-sums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $n$, the alternating sum of row $n$ of the Fibonacci harmonic triangle, with the first term positive, is given by\n\n$$\\sum_{k=1}^{n}\\frac{(-1)^{k-1}}{T(n,k)}=\\frac{F_{n-2}}{F_{n+1}}.$$",
+          "title": "Schulte’s conjecture on alternating row sums of the Fibonacci harmonic triangle (OEIS A378277)",
+          "value": "The formula expresses each alternating row sum of the harmonic triangle as a ratio of two Fibonacci numbers."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$，斐波那契调和三角阵第 $n$ 行从正项开始的交错和满足\n\n$$\\sum_{k=1}^{n}\\frac{(-1)^{k-1}}{T(n,k)}=\\frac{F_{n-2}}{F_{n+1}}.$$",
+          "title": "Schulte 的斐波那契调和三角阵交错行和猜想（OEIS A378277）",
+          "value": "该公式将调和三角阵每一行的交错和表示为两个斐波那契数之比。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "A378277, COMMENTS (%C), “Conjecture: Alt. row sums of the harmonic triangle are Fibonacci(n-2) / Fibonacci(n+1), where Fibonacci(-1) = 1.” The reciprocal entries are described in COMMENTS and their denominators are given in FORMULA (%F).",
+        "path": "README.md",
+        "prior_credit": "Werner Schulte posed the identity in OEIS A378277. The cited Trureturing Lean theorems give the quotient for all rows $n\\ge 2$ and the value $1$ in row $1$.",
+        "revision": "d2a4ff82d9dfc2db2cea3ebe06626b6ce3fb1981",
+        "sha256": "e54a75ba81684668370d33453fa4a73d998b1ec044536692f59b406271f6826c"
+      },
+      "state": "preparing",
+      "target_digest": "10b60319050dab59261420580c3eb4c1d7d8af292b55b3c0e06e686a66dc4187"
+    }
+  }
 }
